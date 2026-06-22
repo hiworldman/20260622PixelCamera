@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101525" />
+    <title>도트 카메라</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">LIVE PIXEL CAMERA</p>
+        <h1>도트 카메라</h1>
+        <p>카메라 화면을 실시간 픽셀 아트로 변환합니다.</p>
+      </header>
+
+      <section class="workspace" aria-label="도트 카메라">
+        <aside class="controls">
+          <button id="startButton" class="primary" type="button">카메라 시작</button>
+          <button id="switchButton" type="button" disabled>전면 / 후면 전환</button>
+
+          <div class="control-group">
+            <label for="pixelSize">픽셀 크기 <output id="pixelSizeValue">12</output>px</label>
+            <input id="pixelSize" type="range" min="3" max="40" value="12" />
+          </div>
+
+          <div class="control-group">
+            <label for="colorCount">색상 수 <output id="colorCountValue">16</output>단계</label>
+            <input id="colorCount" type="range" min="2" max="32" value="16" />
+          </div>
+
+          <label class="check-row" for="mirrorToggle">
+            <input id="mirrorToggle" type="checkbox" checked />
+            화면 좌우 반전
+          </label>
+          <label class="check-row" for="gridToggle">
+            <input id="gridToggle" type="checkbox" />
+            픽셀 격자 표시
+          </label>
+
+          <button id="captureButton" type="button" disabled>PNG 저장</button>
+          <p id="status" class="status" role="status">카메라 시작 버튼을 눌러주세요.</p>
+        </aside>
+
+        <div class="preview-card">
+          <canvas id="preview" width="960" height="720" aria-label="도트 카메라 미리보기"></canvas>
+          <div id="placeholder" class="placeholder">CAMERA<br /><span>LIVE PIXEL PREVIEW</span></div>
+        </div>
+      </section>
+    </main>
+
+    <video id="camera" autoplay playsinline muted></video>
+    <script src="app.js"></script>
+  </body>
+</html>
