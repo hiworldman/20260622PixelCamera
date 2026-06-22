@@ -22,6 +22,7 @@ h1 { font-size: clamp(2.3rem, 6vw, 4rem); letter-spacing: -.065em; line-height: 
 .workspace { display: grid; grid-template-columns: 260px 1fr; gap: 18px; }
 .controls, .preview-card { background: rgba(27, 34, 57, .9); border: 1px solid #3b466b; border-radius: 18px; }
 .controls { display: flex; flex-direction: column; gap: 18px; padding: 20px; }
+.action-row, .settings-panel { display: flex; flex-direction: column; gap: 18px; }
 button { background: #283252; border: 1px solid #475687; border-radius: 10px; color: inherit; cursor: pointer; font: inherit; font-weight: 750; padding: 12px 14px; }
 button:hover:not(:disabled) { background: #35436d; }
 button.primary { background: #8799ff; border-color: #aebaff; color: #11172b; }
@@ -41,9 +42,18 @@ canvas { background: #161d32; image-rendering: pixelated; max-height: 68vh; max-
 .placeholder span { color: #495981; font-size: .35em; letter-spacing: .22em; }
 .placeholder.hidden { display: none; }
 video { display: none; }
+#settingsButton { display: none; }
 
 @media (max-width: 720px) {
-  .app-shell { padding: 30px 0; }
-  .workspace { grid-template-columns: 1fr; }
-  .preview-card { min-height: 330px; order: -1; }
+  .app-shell { min-height: 100svh; padding: 0; width: 100%; }
+  .hero { display: none; }
+  .workspace { display: block; min-height: 100svh; }
+  .preview-card { border: 0; border-radius: 0; height: 100svh; min-height: 100svh; padding: 0; position: sticky; top: 0; }
+  canvas { max-height: 100svh; }
+  .controls { background: rgba(18, 24, 43, .92); backdrop-filter: blur(12px); border-radius: 14px; bottom: 12px; gap: 10px; left: 12px; padding: 10px; position: fixed; right: 12px; z-index: 2; }
+  .action-row { display: grid; gap: 8px; grid-template-columns: 1.25fr 1fr 1fr auto; }
+  .action-row button { font-size: .78rem; padding: 10px 7px; white-space: nowrap; }
+  #settingsButton { display: block; }
+  .settings-panel { display: none; gap: 14px; padding-top: 4px; }
+  .controls.settings-open .settings-panel { display: flex; }
 }

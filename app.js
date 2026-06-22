@@ -6,6 +6,8 @@ const bufferContext = buffer.getContext('2d', { willReadFrequently: true });
 const startButton = document.querySelector('#startButton');
 const switchButton = document.querySelector('#switchButton');
 const captureButton = document.querySelector('#captureButton');
+const settingsButton = document.querySelector('#settingsButton');
+const controls = document.querySelector('.controls');
 const pixelSize = document.querySelector('#pixelSize');
 const colorCount = document.querySelector('#colorCount');
 const pixelSizeValue = document.querySelector('#pixelSizeValue');
@@ -76,6 +78,7 @@ function renderFrame() {
 async function startCamera() {
   cancelAnimationFrame(frameId);
   if (stream) stream.getTracks().forEach((track) => track.stop());
+  mirrorToggle.checked = facingMode === 'user';
   status.textContent = '카메라 권한을 요청하는 중입니다…';
   try {
     stream = await navigator.mediaDevices.getUserMedia({
@@ -101,6 +104,11 @@ startButton.addEventListener('click', startCamera);
 switchButton.addEventListener('click', () => {
   facingMode = facingMode === 'user' ? 'environment' : 'user';
   startCamera();
+});
+settingsButton.addEventListener('click', () => {
+  const isOpen = controls.classList.toggle('settings-open');
+  settingsButton.setAttribute('aria-expanded', String(isOpen));
+  settingsButton.textContent = isOpen ? '닫기' : '설정';
 });
 pixelSize.addEventListener('input', () => {
   pixelSizeValue.value = pixelSize.value;
